@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earth Analyzer</title>
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050605'/%3E%3Ccircle cx='16' cy='16' r='6.5' fill='%23f2f0ea'/%3E%3Cellipse cx='16' cy='16' rx='12.5' ry='4.2' fill='none' stroke='%23c6f36d' stroke-width='1.6' transform='rotate(-22 16 16)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="/static/app.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
+</head>
+<body class="on-landing">
+
+<!-- =============================================================== LANDING -->
+<div id="landing" aria-label="Earth Analyzer introduction">
+  <nav class="l-nav">
+    <a class="wordmark" href="#hero" aria-label="Earth Analyzer">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6.5" fill="currentColor"/><ellipse cx="16" cy="16" rx="12.5" ry="4.2" fill="none" stroke="var(--signal)" stroke-width="1.6" transform="rotate(-22 16 16)"/></svg>
+      <span>Earth Analyzer</span>
+    </a>
+    <div class="l-links">
+      <a href="#features">Capabilities</a>
+      <a href="#how">How it works</a>
+      <a href="#data">Data</a>
+    </div>
+    <div class="l-right">
+      <span class="status" data-status><i class="dot"></i><span>Connecting</span></span>
+      <button class="btn sm" data-enter>Open the map <i data-lucide="arrow-right"></i></button>
+    </div>
+  </nav>
+
+  <section class="hero" id="hero">
+    <div class="hero-copy">
+      <p class="eyebrow" data-shatter>Land intelligence &middot; Google Earth Engine</p>
+      <h1 data-shatter>Ground truth,<br>from orbit.</h1>
+      <p class="lede">Draw a box anywhere on Earth. Get vegetation health, carbon and CO<sub>2</sub>, deforestation timelines, water quality and AI land maps, computed from 30+ satellite datasets in minutes.</p>
+      <div class="cta-row">
+        <button class="btn-liquid" data-enter>Open the map <i data-lucide="arrow-right"></i></button>
+        <a class="btn-glass" href="#features">See what it measures</a>
+      </div>
+      <div class="hero-connect" id="heroConnect" hidden></div>
+    </div>
+    <div class="hero-foot">
+      <span>Drag the belt &middot; throw a rock at the headline</span>
+      <span class="hero-scroll">Scroll <i data-lucide="arrow-down"></i></span>
+    </div>
+  </section>
+
+  <section class="l-section" id="features">
+    <header class="l-head">
+      <p class="eyebrow">Capabilities</p>
+      <h2>Ten reports and an AI lab<br><span class="dim">for any box you draw.</span></h2>
+    </header>
+
+    <div class="bento">
+      <!-- A: layer count, inside the brush-stroke ring -->
+      <article class="tile t-a">
+        <div class="swoosh">
+          <svg class="swoosh-ring" viewBox="0 0 254 104" fill="none" aria-hidden="true"><path d="M112.891 97.7022C140.366 97.0802 171.004 94.6715 201.087 87.5116C210.43 85.2881 219.615 82.6412 228.284 78.2473C232.198 76.3179 235.905 73.9942 239.348 71.3124C241.85 69.2557 243.954 66.7571 245.555 63.9408C249.34 57.3235 248.281 50.5341 242.498 45.6109C239.033 42.7237 235.228 40.2703 231.169 38.3054C219.443 32.7209 207.141 28.4382 194.482 25.534C184.013 23.1927 173.358 21.7755 162.64 21.2989C161.376 21.3512 160.113 21.181 158.908 20.796C158.034 20.399 156.857 19.1682 156.962 18.4535C157.115 17.8927 157.381 17.3689 157.743 16.9139C158.104 16.4588 158.555 16.0821 159.067 15.8066C160.14 15.4683 161.274 15.3733 162.389 15.5286C179.805 15.3566 196.626 18.8373 212.998 24.462C220.978 27.2494 228.798 30.4747 236.423 34.1232C240.476 36.1159 244.202 38.7131 247.474 41.8258C254.342 48.2578 255.745 56.9397 251.841 65.4892C249.793 69.8582 246.736 73.6777 242.921 76.6327C236.224 82.0192 228.522 85.4602 220.502 88.2924C205.017 93.7847 188.964 96.9081 172.738 99.2109C153.442 101.949 133.993 103.478 114.506 103.79C91.1468 104.161 67.9334 102.97 45.1169 97.5831C36.0094 95.5616 27.2626 92.1655 19.1771 87.5116C13.839 84.5746 9.1557 80.5802 5.41318 75.7725C-0.54238 67.7259 -1.13794 59.1763 3.25594 50.2827C5.82447 45.3918 9.29572 41.0315 13.4863 37.4319C24.2989 27.5721 37.0438 20.9681 50.5431 15.7272C68.1451 8.8849 86.4883 5.1395 105.175 2.83669C129.045 0.0992292 153.151 0.134761 177.013 2.94256C197.672 5.23215 218.04 9.01724 237.588 16.3889C240.089 17.3418 242.498 18.5197 244.933 19.6446C246.627 20.4387 247.725 21.6695 246.997 23.615C246.455 25.1105 244.814 25.5605 242.63 24.5811C230.322 18.9961 217.233 16.1904 204.117 13.4376C188.761 10.3438 173.2 8.36665 157.558 7.52174C129.914 5.70776 102.154 8.06792 75.2124 14.5228C60.6177 17.8788 46.5758 23.2977 33.5102 30.6161C26.6595 34.3329 20.4123 39.0673 14.9818 44.658C12.9433 46.8071 11.1336 49.1622 9.58207 51.6855C4.87056 59.5336 5.61172 67.2494 11.9246 73.7608C15.2064 77.0494 18.8775 79.925 22.8564 82.3236C31.6176 87.7101 41.3848 90.5291 51.3902 92.5804C70.6068 96.5773 90.0219 97.7419 112.891 97.7022Z" fill="currentColor"/></svg>
+          <span class="swoosh-num" data-count="65">65</span>
+        </div>
+        <h3 class="t-center">Map layers</h3>
+        <p class="t-center">Every Sentinel-2 band, 15 spectral indices and 40 science datasets, each with its own palette.</p>
+      </article>
+
+      <!-- B: datasets, scanning ring -->
+      <article class="tile t-b">
+        <div class="ring-xl">
+          <i data-lucide="satellite"></i>
+          <span class="scanline"></span>
+        </div>
+        <h3 class="t-center">30+ datasets, one box</h3>
+        <p class="t-center">Sentinel, Landsat, MODIS, GEDI lidar, ERA5 and more, cloud-masked and composited for your exact area and dates.</p>
+      </article>
+
+      <!-- C: a real NDVI series -->
+      <article class="tile t-c">
+        <figure class="spec">
+          <figcaption><span>NDVI &middot; 16-day</span><span>Lake Erie basin</span></figcaption>
+          <svg id="specNdvi" class="spec-svg" viewBox="0 0 360 120" preserveAspectRatio="none" aria-label="MODIS NDVI, Lake Erie basin, October 2023 to November 2026"></svg>
+          <div class="spec-axis"><span>Oct 2023</span><span>Nov 2026</span></div>
+        </figure>
+        <h3 class="t-center">Trends with statistics</h3>
+        <p class="t-center">Sen&rsquo;s slope and Mann&ndash;Kendall tests on 25 years of observations, not a single snapshot.</p>
+      </article>
+
+      <!-- D: deforestation -->
+      <article class="tile t-d">
+        <div class="t-split">
+          <div class="t-text">
+            <span class="ring"><i data-lucide="trees"></i></span>
+            <div>
+              <h3>Deforestation, timed</h3>
+              <p>Forest lost every year since 2001, the CO<sub>2</sub> it released, and a projection to 2035, played back on the map.</p>
+            </div>
+          </div>
+          <div class="t-window">
+            <div class="win-dots"><i></i><i></i><i></i></div>
+            <div class="win-head"><span>Rond&ocirc;nia, Brazil</span><b>33.9%</b></div>
+            <svg id="specForest" class="spec-svg" viewBox="0 0 360 150" preserveAspectRatio="none" aria-label="Cumulative forest loss in Rondonia, 2001 to 2024"></svg>
+            <div class="spec-axis"><span>2001</span><span>2012</span><span>2024</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- E: AI -->
+      <article class="tile t-e">
+        <div class="t-split">
+          <div class="t-text">
+            <span class="ring"><i data-lucide="sparkles"></i></span>
+            <div>
+              <h3>AI that reads the land</h3>
+              <p>Natural zones, look-alike search, change detection, your own classifier and a 30 m carbon map, trained in Earth Engine.</p>
+            </div>
+          </div>
+          <div class="t-axis">
+            <div class="ax-row"><b class="ai-dot" style="--c:#9887ef"></b><span class="chip-ai">AlphaEarth embeddings</span><span class="ax-k">64-d</span></div>
+            <div class="ax-row"><b class="ai-dot" style="--c:#00a888"></b><span class="chip-ai">Random forest</span><span class="ax-k">84% acc.</span></div>
+            <div class="ax-row"><b class="ai-dot" style="--c:#338ced"></b><span class="chip-ai">Dynamic World</span><span class="ax-k">10 m</span></div>
+            <div class="ax-row"><b class="ai-dot" style="--c:#e76624"></b><span class="chip-ai">GEDI lidar &rarr; biomass</span><span class="ax-k">30 m</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- F: warming stripes -->
+      <article class="tile t-f">
+        <div class="stripes-head">
+          <div>
+            <p class="eyebrow">Climate &middot; ERA5-Land &middot; 1981&ndash;2025</p>
+            <h3>+0.29&nbsp;&deg;C per decade over the Lake Erie basin</h3>
+          </div>
+          <p class="stripes-note">Each stripe is one year&rsquo;s mean temperature. Blue is cooler, red is warmer.</p>
+        </div>
+        <div class="stripes-band" id="specStripes" role="img" aria-label="Warming stripes, Lake Erie basin, 1981 to 2025"></div>
+        <div class="spec-axis"><span>1981</span><span>2025</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="l-section" id="how">
+    <header class="l-head">
+      <p class="eyebrow">How it works</p>
+      <h2>Three steps.<br><span class="dim">No code, no GIS.</span></h2>
+    </header>
+    <ol class="steps">
+      <li><span class="step-n">01</span><h3>Find a place</h3><p>Search a city, lake or forest, or start from one of eight ready-made examples.</p></li>
+      <li><span class="step-n">02</span><h3>Draw a box</h3><p>Drag a rectangle around exactly the land you care about, from a field to a region.</p></li>
+      <li><span class="step-n">03</span><h3>Read the report</h3><p>Ten analyses fill in with charts and plain-language findings. Export a PDF or the raw data.</p></li>
+    </ol>
+  </section>
+
+  <section class="l-section" id="data">
+    <header class="l-head">
+      <p class="eyebrow">Data</p>
+      <h2>Public science data,<br><span class="dim">computed on Google&rsquo;s servers.</span></h2>
+    </header>
+    <div class="marquee" aria-label="Data sources">
+      <div class="marquee-track">
+        <span>Sentinel-2 SR</span><span>Landsat 8 / 9</span><span>Sentinel-1 SAR</span><span>Sentinel-5P</span><span>MODIS</span><span>NASA GEDI</span><span>Hansen Global Forest Change</span><span>ESA WorldCover</span><span>Dynamic World</span><span>JRC Global Surface Water</span><span>ERA5-Land</span><span>Copernicus DEM</span><span>GHSL</span><span>VIIRS night lights</span><span>AlphaEarth embeddings</span><span>OpenLandMap soils</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="l-foot">
+    <h2>Pick a place.<br>Draw a box.</h2>
+    <button class="btn-liquid" data-enter>Open the map <i data-lucide="arrow-right"></i></button>
+    <p class="fine" id="footNote">Runs on this computer with your own Google Earth Engine project. Estimates are screening-grade; see the notes in each report.</p>
+  </footer>
+</div>
+
+<!-- =============================================================== APP -->
+<div id="app">
+  <header id="topbar">
+    <button class="wordmark" id="homeBtn" title="Back to the start page">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6.5" fill="currentColor"/><ellipse cx="16" cy="16" rx="12.5" ry="4.2" fill="none" stroke="var(--signal)" stroke-width="1.6" transform="rotate(-22 16 16)"/></svg>
+      <span>Earth Analyzer</span>
+    </button>
+    <div class="search">
+      <i data-lucide="search"></i>
+      <input id="search" placeholder="Search a place, or type lat, lon" autocomplete="off" spellcheck="false">
+      <kbd>/</kbd>
+      <div id="searchResults" role="listbox"></div>
+    </div>
+    <div class="top-actions">
+      <span class="status" id="statusChip" data-status role="button" tabindex="0"><i class="dot"></i><span>Connecting</span></span>
+      <span class="sep"></span>
+      <button id="exportBtn" class="btn ghost sm" title="Print or save the report as a PDF"><i data-lucide="file-text"></i>Report</button>
+      <button id="dataBtn" class="btn ghost sm" title="Download all results as JSON and CSV"><i data-lucide="download"></i>Data</button>
+      <button id="helpBtn" class="btn ghost sm icon" title="How it works"><i data-lucide="circle-help"></i></button>
+    </div>
+  </header>
+
+  <div id="main">
+    <aside id="left">
+      <section class="sec">
+        <div class="sec-head"><span class="eyebrow">01 &middot; Area</span></div>
+        <div id="areaCard" class="area-card empty">
+          <div class="area-empty">
+            <i data-lucide="square-dashed"></i>
+            <p>Search for a place, draw a box on the map, or start from an example.</p>
+          </div>
+        </div>
+        <div class="row2">
+          <button id="drawBtn" class="btn"><i data-lucide="scan"></i>Draw a box</button>
+          <button id="viewBtn" class="btn"><i data-lucide="maximize"></i>Use this view</button>
+        </div>
+        <details class="examples" open>
+          <summary><span>Examples</span><i data-lucide="chevron-down"></i></summary>
+          <div id="examples"></div>
+        </details>
+      </section>
+
+      <section class="sec">
+        <div class="sec-head"><span class="eyebrow">02 &middot; Period</span><span class="sec-meta" id="periodMeta"></span></div>
+        <div class="chips" id="datePresets"></div>
+        <div class="dates">
+          <label><span>From</span><input type="date" id="start"></label>
+          <i data-lucide="arrow-right"></i>
+          <label><span>To</span><input type="date" id="end"></label>
+        </div>
+      </section>
+
+      <section class="sec">
+        <button id="analyzeBtn" class="btn-liquid wide" disabled><i data-lucide="sparkles"></i>Analyze this area</button>
+        <p class="hint" id="analyzeHint">Runs 10 analyses. Results stream into the report as they finish.</p>
+      </section>
+
+      <section class="sec layers" id="layersPanel">
+        <div class="sec-head">
+          <span class="eyebrow">03 &middot; Map layers</span>
+          <span class="sec-meta" id="layerCount"></span>
+        </div>
+        <div class="filter"><i data-lucide="list-filter"></i><input id="layerFilter" placeholder="Filter 65 layers" spellcheck="false"></div>
+        <div id="layerGroups"></div>
+      </section>
+    </aside>
+
+    <div id="mapWrap">
+      <div id="map"></div>
+      <div id="mapHint" class="pill-glass" hidden></div>
+      <div id="legendStack"></div>
+      <div class="map-tl"><div id="basemaps" class="seg glass"></div></div>
+      <div class="map-br"><div id="coords" class="coords"></div></div>
+      <div id="timeline" class="pill-glass" hidden>
+        <button id="tlPlay" class="btn icon sm" title="Play / pause"><i data-lucide="pause"></i></button>
+        <div class="tl-body">
+          <div class="tl-top"><span class="eyebrow">Forest loss to</span><b id="tlYear">2024</b></div>
+          <input type="range" id="tlSlider" min="2001" max="2024" value="2024">
+        </div>
+        <button id="tlClose" class="btn ghost icon sm" title="Close"><i data-lucide="x"></i></button>
+      </div>
+      <button id="openReport" class="report-tab glass" hidden><i data-lucide="panel-right-open"></i><span>Report</span><b id="reportProgress"></b></button>
+    </div>
+
+    <aside id="right" class="collapsed" aria-label="Report">
+      <header class="r-head">
+        <div class="r-title">
+          <span class="eyebrow" id="rMeta">Report</span>
+          <h2 id="rPlace">Your area</h2>
+        </div>
+        <button id="toggleRight" class="btn ghost icon sm" title="Hide report"><i data-lucide="panel-right-close"></i></button>
+      </header>
+      <nav id="tabs" aria-label="Report sections"></nav>
+      <div id="report"></div>
+    </aside>
+  </div>
+</div>
+
+<div id="overlay" hidden><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<div id="toasts" aria-live="polite"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="/static/app.js"></script>
+<script type="module">
+  import { mountHero } from "/static/hero.js";
+  const root = document.getElementById("hero");
+  try {
+    window.__hero = mountHero(root, {});
+  } catch (e) {
+    console.error(e);
+    root.classList.add("hero-fallback");
+  }
+</script>
+</body>
+</html>
